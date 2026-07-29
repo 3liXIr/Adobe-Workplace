@@ -103,14 +103,15 @@ def session_label(session):
 
 def choose_session_gui(root, sessions):
     selected = {"date_str": None, "spot": None, "session_data": None}
-    window = tk.Toplevel(root)
+    # Utiliser la fenêtre principale évite qu'une fenêtre enfant reste cachée
+    # lorsque le script est lancé par double-clic.
+    window = root
     window.title("Nouveau projet kitesurf")
     window.configure(bg=BG)
     window.resizable(False, False)
     window.geometry("620x520")
-    window.transient(root)
-    window.grab_set()
-    window.protocol("WM_DELETE_WINDOW", window.destroy)
+    window.protocol("WM_DELETE_WINDOW", window.quit)
+    window.deiconify()
 
     container = ttk.Frame(window, padding=28)
     container.pack(fill="both", expand=True)
@@ -172,22 +173,22 @@ def choose_session_gui(root, sessions):
         else:
             selected["date_str"] = date_entry.get_date().strftime("%Y-%m-%d")
             selected["spot"] = spot_entry.get().strip()
-        window.destroy()
+        window.quit()
 
     mode.trace_add("write", refresh_inputs)
     actions = ttk.Frame(container)
     actions.pack(fill="x", pady=(20, 0))
-    ttk.Button(actions, text="Annuler", command=window.destroy).pack(side="right")
+    ttk.Button(actions, text="Annuler", command=window.quit).pack(side="right")
     ttk.Button(actions, text="Continuer", style="Accent.TButton", command=validate).pack(side="right", padx=(0, 8))
     refresh_inputs()
-    # Le root reste masqué : on force donc l'affichage de cette fenêtre enfant.
+    # Mise au premier plan au lancement, puis comportement normal de la fenêtre.
     window.update_idletasks()
-    window.deiconify()
     window.lift()
     window.attributes("-topmost", True)
     window.after(300, lambda: window.attributes("-topmost", False) if window.winfo_exists() else None)
     window.focus_force()
-    root.wait_window(window)
+    root.mainloop()
+    root.withdraw()
     return selected["date_str"], selected["spot"], selected["session_data"]
 
 
@@ -236,7 +237,10 @@ def copy_files_with_progress(root, files, destination):
             current_label.configure(text=filename)
             count_label.configure(text=f"Fichier {index} sur {len(files)}")
             with open(source, "rb") as input_file, open(target, "wb") as output_file:
-                while chunk := input_file.read(4 * 1024 * 1024):
+                while True:
+                    chunk = input_file.read(4 * 1024 * 1024)
+                    if not chunk:
+                        break
                     output_file.write(chunk)
                     copied_bytes += len(chunk)
                     progress["value"] = copied_bytes
@@ -260,8 +264,8 @@ def open_extend_script():
 
 def main():
     root = tk.Tk()
-    root.withdraw()
     configure_style(root)
+    root.withdraw()
     try:
         sessions = fetch_sessions()
         date_str, spot_name, session = choose_session_gui(root, sessions)
