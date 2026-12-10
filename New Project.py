@@ -33,7 +33,7 @@ def hide_console_window():
 hide_console_window()
 
 
-ACCESS_TOKEN = "132ee806-6cf8-45e9-ad26-463fa8655179"
+ACCESS_TOKEN = {TOKEN}
 USER_ID = 23704
 PREMIERE_PATH = r"A:\Program Files\Adobe Premiere Pro 2025\Adobe Premiere Pro.exe"
 LOCAL_WEB_APP_URL = "http://127.0.0.1:8708/"
