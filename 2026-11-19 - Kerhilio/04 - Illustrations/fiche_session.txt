@@ -1,0 +1,14 @@
+FICHE DE SESSION
+
+Date : 19/11/2026 à 15:46
+Spot : Kerhilio
+Sauts : Non disponible
+Temps sur l'eau : 2 h 16 min
+Temps en l'air cumulé : 537.6 s
+Hauteur cumulée : 768.4 m
+Distance en l'air (sauts) : 5519.0 m
+Distance sur l'eau : 61295.8 m
+Meilleure hauteur : 16.2 m
+Meilleure distance de saut : 127.0 m
+Meilleur temps en l'air : 9.6 s
+Vitesse maximale : 53.7 km/h

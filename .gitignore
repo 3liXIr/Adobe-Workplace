@@ -92,3 +92,8 @@ Adobe Workplace 2.lnk
 2026-07-25 - Kerhilio/02 - Rushes/VID_20260725_203625_00_290.insv
 2026-07-25 - Kerhilio/04 - Illustrations/session_details.json
 2026-07-25 - Kerhilio/05 - Export/crash.mp4
+
+# Raw camera rushes remain local
+**/02 - Rushes/**
+__pycache__/
+*.py[cod]
